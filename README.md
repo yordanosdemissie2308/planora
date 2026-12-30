@@ -33,6 +33,10 @@ docs/ scripts/ .github/workflows/
 - `npm run db:validate -w @planora/api` — validate the Prisma schema (requires `DATABASE_URL` in environment).
 - `cd apps/mobile && npm install` — separate Expo toolchain install (staged).
 
+## CI/CD
+
+GitHub Actions CI (`.github/workflows/ci.yml`) validates the npm workspace on pushes and PRs to `main` and `develop`. Vercel CD is configured via `vercel.json` (`main` → Production, other branches/PRs → Preview). Setup and troubleshooting: `docs/deployment/cicd.md`.
+
 ## Current Status
 
 - Functional: existing public homepage preview (migrated verbatim), API health foundation, workspace builds.

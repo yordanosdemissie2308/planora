@@ -12,7 +12,7 @@ Status: Docker configuration and CI skeleton defined; no staging or production d
 
 ## CI
 
-`.github/workflows/ci.yml` installs dependencies, validates the Prisma schema, runs workspace typechecks, and builds all root workspaces.
+`.github/workflows/ci.yml` installs dependencies, validates the Prisma schema, runs workspace typechecks, and builds all root workspaces on pushes and PRs to `main` and `develop`. Vercel handles CD via `vercel.json`. See `docs/deployment/cicd.md` for the full CI/CD setup, branch protection, environment variables, and troubleshooting.
 
 ## Release Gates
 

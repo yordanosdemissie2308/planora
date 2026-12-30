@@ -2,23 +2,63 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  web-and-api:
+  validate:
+    name: Validate workspace
     runs-on: ubuntu-latest
+    env:
+      CI: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify workspace configuration
+        run: npm run verify
+
       - name: Validate Prisma schema
         working-directory: apps/api
         env:
           DATABASE_URL: postgresql://planora:planora@localhost:5432/planora_ci?schema=public
         run: npm run db:validate
-      - run: npm run typecheck
-      - run: npm run build
+
+      - name: Lint (when configured)
+        run: |
+          if npm pkg get scripts.lint | grep -q '"lint"'; then
+            npm run lint
+          else
+            echo "No lint script configured; skipping."
+          fi
+
+      - name: Test (when configured)
+        run: |
+          if npm pkg get scripts.test | grep -q '"test"'; then
+            npm run test
+          else
+            echo "No test script configured; skipping."
+          fi
+
+      - name: Typecheck all workspaces
+        run: npm run typecheck
+
+      - name: Build all workspaces
+        run: npm run build

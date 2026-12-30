@@ -1,0 +1,12 @@
+export const card = 'rounded-xl border border-line bg-white shadow-[0_2px_4px_#20262204]'
+export const button = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-3.5 font-semibold text-forest hover:bg-[#f3f4ee]'
+export const iconButton = 'inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-[#f1f1eb] hover:text-forest'
+export const field = 'min-h-11 rounded-lg border border-line bg-white px-3 text-ink'
+export const titleClass = 'font-display text-[22px] font-semibold leading-tight text-ink'
+
+export const box = 'min-w-0 rounded-xl border border-line bg-white shadow-[0_2px_4px_#20262204]'
+export const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-3.5 font-semibold text-forest hover:bg-ivory'
+export const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-forest px-4 font-semibold text-white hover:bg-pine'
+export const input = 'min-h-11 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-ink'
+export const h2 = 'font-display text-[23px] font-semibold leading-tight'
+export const eyebrow = 'text-xs font-bold tracking-[.15em] text-[#78571e] uppercase'
