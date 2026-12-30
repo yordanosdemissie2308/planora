@@ -8,6 +8,8 @@ export const primaryNav: NavLink[] = [
 
 export const organizerNav: NavLink = { label: 'Become an Organizer', target: '#professionals' }
 
+export const marketplaceNav: NavLink = { label: 'Event Organizers', target: '/organizers' }
+
 export const serviceMenu: ServiceMenuEntry[] = [
   { label: 'Venues', serviceIndex: 0 },
   { label: 'Catering', serviceIndex: 1 },

@@ -25,11 +25,12 @@ type TextButtonProps = {
   onClick?: () => void
   className?: string
   ariaLabel?: string
+  ariaCurrent?: 'page'
 }
 
-export function TextButton({ children, to, onClick, className = '', ariaLabel }: TextButtonProps) {
+export function TextButton({ children, to, onClick, className = '', ariaLabel, ariaCurrent }: TextButtonProps) {
   const computed = className ? `${textButton} ${className}` : textButton
   return to
-    ? <a className={computed} href={to} aria-label={ariaLabel}>{children}</a>
+    ? <a className={computed} href={to} aria-label={ariaLabel} aria-current={ariaCurrent}>{children}</a>
     : <button type="button" onClick={onClick} className={computed} aria-label={ariaLabel}>{children}</button>
 }

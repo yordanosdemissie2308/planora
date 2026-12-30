@@ -4,8 +4,10 @@
 @theme {
   --font-sans: 'DM Sans', sans-serif;
   --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
   --color-forest: #123b32;
   --color-pine: #0d2c25;
+  --color-emerald-deep: #0d2c25;
   --color-champagne: #c6a76a;
   --color-ivory: #faf8f3;
   --color-ink: #202622;

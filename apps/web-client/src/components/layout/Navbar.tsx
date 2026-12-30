@@ -1,4 +1,5 @@
-import { organizerNav, primaryNav } from '../../data/navigation'
+import { isOrganizersPath } from '../../app/router'
+import { marketplaceNav, organizerNav, primaryNav } from '../../data/navigation'
 import type { PublicNavigation } from '../../features/public-navigation/types/navigation'
 import { Brand } from '../../features/public-navigation/components/Brand'
 import { ServicesDropdown } from '../../features/public-navigation/components/ServicesDropdown'
@@ -16,13 +17,15 @@ type NavbarProps = {
 
 export function Navbar({ onSelectService, onGetStarted, onLogin, navigation }: NavbarProps) {
   const { mobile, setMobile, servicesOpen, setServicesOpen, onServicesKeyDown, onServicesBlur, onMobileKeyDown } = navigation
+  const onOrganizers = isOrganizersPath()
 
   return <header className="sticky top-0 z-40 border-b border-line bg-ivory">
     <div className="relative mx-auto flex min-h-[74px] max-w-[1440px] items-center justify-between gap-3 px-5 sm:px-8 xl:px-14">
       <Brand />
-      <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-8">
+      <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex xl:gap-6">
         {primaryNav.slice(0, 2).map(({ label, target }) => <TextButton to={target} key={label}>{label}</TextButton>)}
         <ServicesDropdown open={servicesOpen} onToggle={() => setServicesOpen(!servicesOpen)} onSelect={onSelectService} onKeyDown={onServicesKeyDown} onBlur={onServicesBlur} />
+        <TextButton to={marketplaceNav.target} ariaCurrent={onOrganizers ? 'page' : undefined} className={onOrganizers ? 'underline underline-offset-4' : ''}>{marketplaceNav.label}</TextButton>
         <TextButton to={primaryNav[2].target}>{primaryNav[2].label}</TextButton>
       </nav>
       <div className="hidden items-center gap-4 lg:flex xl:gap-6">
