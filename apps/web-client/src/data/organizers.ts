@@ -1,0 +1,14 @@
+import type { Organizer, SearchQuery } from '../types'
+
+export const eventTypes = ['Wedding', 'Birthday', 'Graduation', 'Corporate Event', 'Conference', 'Anniversary', 'Other']
+
+export const emptySearch: SearchQuery = { type: '', city: '', date: '', guests: '' }
+
+export const organizers: Organizer[] = [
+  { name: 'The Linden Atelier', initials: 'LA', category: 'Wedding Planners', tags: 'Weddings · Destination celebrations', types: ['Wedding', 'Anniversary'], years: 9, city: 'London, UK', photo: 'wedding', price: 'From £3,500', max: 220, days: [0, 5, 6], status: 'Weekend inquiries', blurb: 'An independent planning studio with a focus on outdoor ceremonies, thoughtful tablescapes, and relaxed celebrations.' },
+  { name: 'Meridian Events Co.', initials: 'ME', category: 'Corporate Event Organizers', tags: 'Corporate events · Conferences', types: ['Corporate Event', 'Conference'], years: 12, city: 'New York, US', photo: 'conference', price: 'Custom proposals', max: 1000, days: [1, 2, 3, 4, 5], status: 'Weekday inquiries', blurb: 'A full-service production team for conferences, brand gatherings, and carefully coordinated corporate programs.' },
+  { name: 'Maison Aurelia', initials: 'MA', category: 'Birthday & Celebration Planners', tags: 'Private parties · Milestone events', types: ['Birthday', 'Graduation', 'Anniversary'], years: 7, city: 'Paris, France', photo: 'celebration', price: 'From €2,800', max: 160, days: [0, 4, 5, 6], status: 'Thu–Sun inquiries', blurb: 'A boutique team creating intimate dinners and milestone celebrations with a warm, personal approach.' },
+  { name: 'Studio Assemblé', initials: 'SA', category: 'Conference & Exhibition Organizers', tags: 'Exhibitions · Conferences', types: ['Conference', 'Corporate Event'], years: 8, city: 'Copenhagen, Denmark', photo: 'exhibition', price: 'Custom proposals', max: 500, days: [1, 2, 3, 4, 5], status: 'Weekday inquiries', blurb: 'An exhibition and conference team focused on welcoming spaces and strong on-site coordination.' },
+  { name: 'Vesper House Events', initials: 'VH', category: 'Luxury Event Management', tags: 'Luxury events · Private dinners', types: ['Wedding', 'Birthday', 'Anniversary'], years: 11, city: 'Florence, Italy', photo: 'venue', price: 'Custom proposals', max: 280, days: [0, 5, 6], status: 'Weekend inquiries', blurb: 'A planning studio for private estate celebrations, destination gatherings, and multi-day guest experiences.' },
+  { name: 'Gathering Thread', initials: 'GT', category: 'Cultural & Traditional Events', tags: 'Cultural events · Traditional ceremonies', types: ['Wedding', 'Graduation', 'Other'], years: 6, city: 'Toronto, Canada', photo: 'flowers', price: 'Custom proposals', max: 350, days: [0, 4, 5, 6], status: 'Thu–Sun inquiries', blurb: 'A celebration studio that helps families honor traditions while making each gathering feel like their own.' },
+]

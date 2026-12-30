@@ -1,0 +1,20 @@
+ARG APP_NAME=web-client
+FROM node:24-alpine AS base
+WORKDIR /app
+
+FROM base AS deps
+COPY package.json package-lock.json ./
+COPY apps ./apps
+COPY packages ./packages
+RUN npm ci
+
+FROM base AS build
+ARG APP_NAME
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build -w @planora/${APP_NAME}
+
+FROM nginx:1.27-alpine AS runtime
+ARG APP_NAME
+COPY --from=build /app/apps/${APP_NAME}/dist /usr/share/nginx/html
+EXPOSE 80

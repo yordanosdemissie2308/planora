@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Planora",
+    "slug": "planora-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "planora",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.planora.mobile",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Planora uses the camera to attach event photos and documents.",
+        "NSPhotoLibraryUsageDescription": "Planora uses your photo library to attach event photos and documents."
+      }
+    },
+    "android": {
+      "package": "com.planora.mobile",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "planora.app", "pathPrefix": "/app" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@planora/web-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "types": "./src/index.tsx",
+  "dependencies": {
+    "@planora/design-tokens": "0.1.0",
+    "@planora/shared-constants": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

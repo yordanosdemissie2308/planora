@@ -1,0 +1,13 @@
+{
+  "name": "@planora/shared-types",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@planora/shared-constants": "0.1.0"
+  }
+}

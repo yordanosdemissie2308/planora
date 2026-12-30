@@ -1,0 +1,34 @@
+{
+  "name": "planora",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/web-client",
+    "apps/web-organizer",
+    "apps/web-admin",
+    "apps/web-super-admin",
+    "apps/api",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @planora/web-client",
+    "build": "npm run build --workspaces --if-present",
+    "build:client": "npm run build -w @planora/web-client",
+    "build:api": "npm run build -w @planora/api",
+    "preview": "npm run preview -w @planora/web-client",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "verify": "node scripts/verify-workspace.mjs",
+    "test": "npm run test --workspaces --if-present",
+    "dev:api": "npm run dev -w @planora/api"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
